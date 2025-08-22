@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Google Super Search Internal Stable</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 600px;
+      margin-bottom: 20px;
+    }
+    h2 { text-align: center; }
+    label { display: block; margin-top: 10px; font-weight: bold; }
+    input { width: 100%; padding: 8px; margin-top: 5px; border-radius: 6px; border: 1px solid #ccc; }
+    button {
+      margin-top: 20px; width: 100%; padding: 10px;
+      background: #4285f4; color: white; font-size: 16px; border: none; border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover { background: #357ae8; }
+    .results {
+      width: 100%;
+      max-width: 900px;
+      background: #fff;
+      padding: 15px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FORM PENCARIAN -->
+  <div class="card">
+    <h2>Google Super Search Internal</h2>
+
+    <label>Keyword</label>
+    <input type="text" id="keyword" placeholder="e.g. Minecraft terrain generation" />
+
+    <label>Site filter</label>
+    <input type="text" id="site" placeholder="e.g. wikipedia.org" />
+
+    <label>Filetype</label>
+    <input type="text" id="filetype" placeholder="e.g. pdf, docx, pptx" />
+
+    <button onclick="doSearch()">Search</button>
+  </div>
+
+  <!-- HASIL PENCARIAN -->
+  <div class="results">
+    <div class="gcse-searchresults-only" id="searchResults"></div>
+  </div>
+
+  <!-- SCRIPT GOOGLE CSE -->
+  <!-- Ganti YOUR_ENGINE_ID dengan Engine ID kamu -->
+  <script async src="https://cse.google.com/cse.js?cx=92f2f7c2c242148db"></script>
+
+  <!-- SCRIPT PENCARIAN INTERNAL STABIL -->
+  <script>
+    function doSearch() {
+      const keyword = document.getElementById('keyword').value;
+      const site = document.getElementById('site').value ? ` site:${document.getElementById('site').value}` : '';
+      const filetype = document.getElementById('filetype').value ? ` filetype:${document.getElementById('filetype').value}` : '';
+
+      const query = `${keyword}${site}${filetype}`.trim();
+
+      if (window.google && google.search && google.search.cse) {
+        // Execute search di halaman internal
+        google.search.cse.element.getElement('searchResults').execute(query);
+      } else {
+        console.error("Google CSE belum siap. Refresh browser.");
+      }
+    }
+  </script>
+
+</body>
+</html>
